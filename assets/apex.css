@@ -368,6 +368,12 @@ main .shopify-section .section-background:not([class*="color-custom-"]) {
   mask: none;
 }
 
+/* The cart drawer button is .button-unstyled, which clips its contents (overflow: hidden) and
+   cut the top off the badge. Let the badge spill past the button's edge. */
+#header-component .header-actions__action:has(.header-actions__cart-icon) {
+  overflow: visible;
+}
+
 #header-component .header-actions__cart-icon .cart-bubble:not(.visually-hidden) {
   position: absolute;
   top: -8px;
