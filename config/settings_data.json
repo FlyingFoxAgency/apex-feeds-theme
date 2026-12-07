@@ -93,6 +93,10 @@
     "variant_button_width": "equal-width-buttons",
     "apex_page_texture": "shopify://shop_images/stone-floor-texture-background_1.jpg",
     "apex_account_page": "my-account",
+    "apex_social_facebook": "https://www.facebook.com/APEXFeedsAustralia",
+    "apex_social_instagram": "https://www.instagram.com/apex_feeds_australia/",
+    "apex_social_youtube": "https://www.youtube.com/channel/UCO0Ut_kXdW_m41PYhkFdS9A",
+    "apex_social_tiktok": "https://www.tiktok.com/@apex_feeds_australia",
     "content_for_index": [],
     "blocks": {
       "10436698916776057164": {
