@@ -355,6 +355,57 @@ main .shopify-section .section-background:not([class*="color-custom-"]) {
   height: 24px;
 }
 
+/* Cart count: a small amber badge on the bag's top-right corner, so the bag stays visible.
+   Horizon placed a 20px bubble over the middle of our 24px icon and cut a hole in the icon
+   for it; the badge now sits outside the icon box and the cut-out is switched off. */
+#header-component .header-actions__cart-icon:not(.header-actions__cart-icon--text) {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+#header-component .header-actions__cart-icon svg {
+  mask: none;
+}
+
+#header-component .header-actions__cart-icon .cart-bubble:not(.visually-hidden) {
+  position: absolute;
+  top: -8px;
+  inset-inline-end: -11px;
+  box-sizing: border-box;
+  width: auto;
+  min-width: 17px;
+  height: 17px;
+  aspect-ratio: auto;
+  padding-inline: 4px;
+  color: var(--apex-burrow);
+  pointer-events: none;
+}
+
+#header-component .header-actions__cart-icon .cart-bubble__background {
+  background-color: var(--apex-amber);
+  border-radius: 999px;
+  /* Thin page-colour ring so the badge reads as separate from the bag's outline */
+  box-shadow: 0 0 0 2px #faf9f7;
+}
+
+#header-component .header-actions__cart-icon .cart-bubble__text {
+  font-family: var(--font-paragraph--family);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 100+ items shows no number: keep a small amber dot on the corner */
+#header-component .header-actions__cart-icon:has(.cart-bubble__text-count:empty) .cart-bubble:not(.visually-hidden) {
+  top: -3px;
+  inset-inline-end: -3px;
+  min-width: 10px;
+  height: 10px;
+  padding: 0;
+}
+
 /* ==========================================================================
    Footer (Figma Footer Top and Footer Bottom)
    ========================================================================== */
