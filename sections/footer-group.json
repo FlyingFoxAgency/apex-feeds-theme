@@ -136,9 +136,10 @@
             "apex_social": {
               "type": "social-links",
               "settings": {
-                "facebook_url": "https://www.facebook.com",
-                "instagram_url": "https://www.instagram.com",
-                "youtube_url": "https://www.youtube.com"
+                "facebook_url": "https://www.facebook.com/APEXFeedsAustralia",
+                "instagram_url": "https://www.instagram.com/apex_feeds_australia/",
+                "youtube_url": "https://www.youtube.com/channel/UCO0Ut_kXdW_m41PYhkFdS9A",
+                "tiktok_url": "https://www.tiktok.com/@apex_feeds_australia"
               },
               "blocks": {}
             }
