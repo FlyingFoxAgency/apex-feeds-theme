@@ -311,26 +311,45 @@ class ApexReviewForm extends HTMLElement {
     const button = this.querySelector('[data-submit]');
     button?.setAttribute('aria-busy', 'true');
 
+    // Form-encoded body with no custom headers = a "simple" CORS request. A JSON body needs a
+    // preflight, which Judge.me's API refuses, so the browser blocked every review.
+    const body = new URLSearchParams({
+      shop_domain: this.dataset.shopDomain,
+      platform: 'shopify',
+      id: String(this.product.id),
+      name: review.name,
+      email: review.email,
+      rating: String(review.rating),
+      title: review.title,
+      body: [review.body, [review.species, review.age].filter(Boolean).join(', ')].filter(Boolean).join('\n\n'),
+    });
+
+    let response;
     try {
-      const response = await fetch(this.dataset.judgemeEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          shop_domain: this.dataset.shopDomain,
-          platform: 'shopify',
-          id: this.product.id,
-          name: review.name,
-          email: review.email,
-          rating: review.rating,
-          title: review.title,
-          body: [review.body, [review.species, review.age].filter(Boolean).join(', ')].filter(Boolean).join('\n\n'),
-        }),
-      });
-      if (!response.ok) throw new Error(`Judge.me ${response.status}`);
-      this.showDone(saved);
+      response = await fetch(this.dataset.judgemeEndpoint, { method: 'POST', body });
     } catch (error) {
+      // Couldn't reach Judge.me at all: send the review by email instead so it isn't lost,
+      // and show no error (the email path lands on the same thank-you view).
       console.error(error);
-      this.showError('Sorry, your review could not be sent. Please try again in a moment.');
+      button?.removeAttribute('aria-busy');
+      HTMLFormElement.prototype.submit.call(this.form);
+      return;
+    }
+
+    try {
+      if (response.ok) {
+        this.showDone(saved);
+      } else {
+        // Judge.me answered but refused the review: show its reason.
+        let reason = '';
+        try {
+          reason = (await response.json()).message || '';
+        } catch (_) {}
+        console.error(`Judge.me ${response.status}`, reason);
+        this.showError(
+          reason ? `Sorry, your review could not be sent: ${reason}.` : 'Sorry, your review could not be sent. Please try again in a moment.'
+        );
+      }
     } finally {
       button?.removeAttribute('aria-busy');
     }
