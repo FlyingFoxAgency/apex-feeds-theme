@@ -18,9 +18,9 @@
         "text": "<p>Put the foods your animals eat every month on a schedule. You save 10% on every delivery, get free shipping on orders over $100, and you can skip, pause or cancel any time.</p>",
         "vertical_align": "center",
         "button_label": "Shop subscribable products",
-        "button_link": "/collections/all",
+        "button_link": "/collections/subscribe-and-save",
         "button_2_label": "Manage subscriptions",
-        "button_2_link": "",
+        "button_2_link": "/pages/my-account?tab=subscriptions",
         "image": "shopify://shop_images/Nutricore-group-mockup_b39044d0-3e92-4c40-926d-ad7897b0fc1b.png",
         "image_label": "Three jars on the stone panel (cut-out PNG)",
         "image_position": "right",
@@ -120,8 +120,8 @@
       "settings": {
         "eyebrow": "What you could save",
         "title": "One tub every month",
-        "text": "<p>Based on a 500g Freeze-Dried Omnivore Buffet™ delivered every month for a year.</p>",
-        "product": "",
+        "text": "<p>Based on one Freeze-Dried Omnivore Buffet™ jar delivered every month for a year.</p>",
+        "product": "freeze-dried-omnivore-buffet",
         "price": "59.99",
         "deliveries": 12,
         "discount": 10,
@@ -139,8 +139,8 @@
         "q_1": {
           "type": "tile",
           "settings": {
-            "title": "Can I subscribe to live insects?",
-            "text": "<p>Yes. Add live insects to your subscription and they arrive with your monthly delivery. Skip a month, pause or cancel any time from My account.</p>"
+            "title": "Can I subscribe to live or frozen foods?",
+            "text": "<p>Not at the moment. Live insects and frozen meals are one-off orders only. Everything else in our range can go on a monthly delivery.</p>"
           }
         },
         "q_2": {
@@ -186,7 +186,7 @@
         "title": "Set it and forget it",
         "text": "",
         "button_label": "Shop subscribable products",
-        "button_link": "/collections/all",
+        "button_link": "/collections/subscribe-and-save",
         "button_2_label": "Read the full terms",
         "button_2_link": "/pages/terms-conditions#subscribe-save-terms",
         "padding_bottom": 160
