@@ -20,6 +20,14 @@
       assign app_count = app_count | plus: 1
     endif
   endfor
+  # Judge.me: approved reviews for this product, from the app's metafield (first page only)
+  assign jm_reviews = nil
+  assign jm_count = 0
+  if section.settings.use_judgeme and product != blank
+    assign jm_reviews = product.metafields.judgeme.review_widget_data.value.reviews
+    assign jm_count = jm_reviews.size | default: 0
+  endif
+  assign review_count = review_count | plus: jm_count
   assign show_samples = false
   if review_count == 0 and request.design_mode
     assign show_samples = true
@@ -65,6 +73,42 @@
                 </li>
               {%- endfor -%}
             {%- else -%}
+              {%- for jm in jm_reviews -%}
+                {%- liquid
+                  assign percent = jm.rating | times: 20
+                  assign jm_first = jm.reviewer_name | split: ' ' | first
+                  assign jm_last = jm.reviewer_name | split: ' ' | last
+                  assign jm_name = jm_first
+                  if jm_last != jm_first
+                    assign jm_initial = jm_last | slice: 0
+                    assign jm_name = jm_first | append: ' ' | append: jm_initial | append: '.'
+                  endif
+                  if jm.is_anonymous_reviewer
+                    assign jm_name = 'Anonymous'
+                  endif
+                -%}
+                <li class="apex-reviews__item">
+                  <article class="apex-review">
+                    <div class="apex-review__top">
+                      <span class="apex-review__stars" style="--apex-stars: {{ percent }}%;" role="img" aria-label="Rated {{ jm.rating }} out of 5">
+                        <span class="apex-review__stars-base" aria-hidden="true">★★★★★</span>
+                        <span class="apex-review__stars-fill" aria-hidden="true">★★★★★</span>
+                      </span>
+                      <span class="apex-review__date">{{ jm.created_at | date: '%d/%m/%y' }}</span>
+                    </div>
+                    <p class="apex-review__name">{{ jm_name | escape }}{% if jm.verified_buyer %} · Verified buyer{% endif %}</p>
+                    <div class="apex-review__text" id="ReviewText-{{ section.id }}-jm{{ forloop.index }}" data-review-text>
+                      {%- if jm.title != blank -%}
+                        <p class="apex-review__heading">{{ jm.title | escape }}</p>
+                      {%- endif -%}
+                      {{ jm.body_html }}
+                    </div>
+                    <button type="button" class="apex-review__more" aria-expanded="false" aria-controls="ReviewText-{{ section.id }}-jm{{ forloop.index }}" data-review-toggle hidden>
+                      Full review
+                    </button>
+                  </article>
+                </li>
+              {%- endfor -%}
               {%- for block in section.blocks -%}
                 {%- if block.type != 'review' -%}{%- continue -%}{%- endif -%}
                 {%- assign percent = block.settings.rating | times: 20 -%}
@@ -374,6 +418,13 @@
   "tag": "section",
   "class": "apex-reviews-section",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "use_judgeme",
+      "label": "Show Judge.me reviews",
+      "default": true,
+      "info": "Shows this product's approved Judge.me reviews as cards, before any Review blocks."
+    },
     {
       "type": "text",
       "id": "title",
