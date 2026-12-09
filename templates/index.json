@@ -72,7 +72,7 @@
         "card_reptiles": {
           "type": "card",
           "settings": {
-            "collection": "",
+            "collection": "reptiles",
             "link": "",
             "word": "Reptiles",
             "image": "shopify://shop_images/Snake.png",
@@ -83,7 +83,7 @@
         "card_insects": {
           "type": "card",
           "settings": {
-            "collection": "",
+            "collection": "insects",
             "link": "",
             "word": "Insects",
             "image": "shopify://shop_images/Gecko.png",
@@ -94,7 +94,7 @@
         "card_invertebrates": {
           "type": "card",
           "settings": {
-            "collection": "",
+            "collection": "invertebrates",
             "link": "",
             "word": "Invertebrates",
             "image": "shopify://shop_images/Frillneck.png",
