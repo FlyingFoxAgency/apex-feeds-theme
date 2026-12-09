@@ -159,9 +159,7 @@
 
       {%- if show_empty -%}
         <div class="apex-review apex-reviews__empty">
-          <span class="apex-review__stars" aria-hidden="true">
-            <span class="apex-review__stars-base">★★★★★</span>
-          </span>
+          <span class="apex-review__stars apex-reviews__empty-stars" aria-hidden="true">☆☆☆☆☆</span>
           {%- if section.settings.empty_heading != blank -%}
             <h3 class="apex-reviews__empty-heading">{{ section.settings.empty_heading | escape }}</h3>
           {%- endif -%}
@@ -195,7 +193,7 @@
             endif
           -%}
           {%- if section.settings.leave_label != blank -%}
-            <a class="apex-button apex-reviews__leave" href="{{ leave_url }}">
+            <a class="apex-button apex-reviews__leave{% if show_empty %} apex-button--amber apex-reviews__leave--first{% endif %}" href="{{ leave_url }}">
               {{- section.settings.leave_label | escape -}}
             </a>
           {%- endif -%}
@@ -374,6 +372,16 @@
     margin-inline: auto;
     padding: 40px 32px;
     text-align: center;
+  }
+
+  .apex-reviews__empty-stars {
+    color: var(--apex-olive);
+  }
+
+  .apex-reviews__leave.apex-reviews__leave--first {
+    border-color: var(--apex-amber);
+    background-color: var(--apex-amber);
+    color: var(--apex-burrow);
   }
 
   .apex-reviews__empty-heading {
